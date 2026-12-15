@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>MainWindow</class>
+<widget class="QMainWindow" name="MainWindow">
+<property name="windowTitle">
+<string>Caesar</string>
+</property>
+<widget class="QWidget" name="centralwidget">
+<layout class="QVBoxLayout" name="verticalLayout">
+<item>
+<widget class="QLabel" name="heading">
+<property name="text">
+<string>Caesar</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="keyLabel">
+<property name="text">
+<string>Shift</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLineEdit" name="key">
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="plainLabel">
+<property name="text">
+<string>Plain text</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPlainTextEdit" name="plain">
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="encryptedLabel">
+<property name="text">
+<string>Ciphertext</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPlainTextEdit" name="encrypted">
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="actions">
+<item>
+<widget class="QPushButton" name="encrypt">
+<property name="text">
+<string>Encrypt</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="decrypt">
+<property name="text">
+<string>Decrypt</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="status">
+<property name="text">
+<string>Ready</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</widget>
+<resources/>
+<connections/>
+</ui>
