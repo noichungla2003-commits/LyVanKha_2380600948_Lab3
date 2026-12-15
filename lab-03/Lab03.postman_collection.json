@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "Lab 03",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5001/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "RSA",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/rsa/generate_keys"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/rsa/encrypt",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"HUTECH University\",\n  \"key_type\": \"public\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"ciphertext\", pm.response.json().encrypted_message);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/rsa/decrypt",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ciphertext\": \"{{ciphertext}}\",\n  \"key_type\": \"private\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "sign",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/rsa/sign",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"HUTECH University\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"rsa_signature\", pm.response.json().signature);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/rsa/verify",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"HUTECH University\",\n  \"signature\": \"{{rsa_signature}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Valid signature\", () => pm.expect(pm.response.json().is_verified).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ECC",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ecc/generate_keys"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "sign",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/ecc/sign",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"HUTECH University\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"ecc_signature\", pm.response.json().signature);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/ecc/verify",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"HUTECH University\",\n  \"signature\": \"{{ecc_signature}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Success\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Valid signature\", () => pm.expect(pm.response.json().is_verified).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
